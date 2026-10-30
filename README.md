@@ -25,7 +25,8 @@ JSONL files larger than 50 MB are excluded from Git and will be located in the [
 1. Open the [annotation master sheet template](https://docs.google.com/spreadsheets/d/1qMM3ypMU1rK-S3q6n8gTv8PYcDFGNfIlay6WtaonwJI/edit?usp=sharing).
 2. Select **File → Make a copy** to create your own Google Sheet.
 3. Rename your copy with your UW NetID, for example, `Annotation Master Sheet - yournetid`.
-4. Use your copy to track your annotation assignments and progress. Keep the original template unchanged and continue recording passage decisions, claims, and spans in your own annotation CSV files as described below.
+4. Place your master sheet copy in the [annotation master sheets folder](https://drive.google.com/drive/folders/1W35MX4Vxr8PUX2z40HeK3i739BZc5z2n?usp=drive_link).
+5. Use your copy to track your annotation assignments and progress. Keep the original template unchanged and continue recording passage decisions, claims, and spans in your own annotation CSV files as described below.
 
 ### Begin annotating
 
