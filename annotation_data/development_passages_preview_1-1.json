@@ -1,0 +1,85 @@
+[
+  {
+    "passage_id": "404511:p00055740-00056720",
+    "interview_id": "404511",
+    "split": "development",
+    "text_sha256": "95f6e8e63eab39b5fc01f30da3e9071a64e5af8ebda2fc5054dd2f36fe4115f5",
+    "focal_text": "[laugh] Yeah, he was a great guy. I’d interact with him directly. But I would go to his office, it was an hour meeting, and in five minutes I would finish my report on what we’d done the last week. [laugh] And the rest of the time was on arms control. And I learned more about arms control in those sessions. It was very delightful. We figured out—I mean, there was some field emission going on in the gun, and when the field emission hits the wall, it scrubs the wall, and scrubs the molecules off the wall. And so, it ended up we dropped the voltage. And there was an accelerator physicist, Roger Miller, there that was calculating the trajectories of electrons off the cathode. And I kept pushing to go to lower and lower voltages. We came to a compromise, and that’s how we got there.\n\nBut, by the way, I think that one of SLAC’s biggest strengths is in accelerator physics. I mean, they are known the world over for understanding and calculating parameters of particle beams.",
+    "context_start": 55589,
+    "context_end": 56867,
+    "independent_reviews_required": 2,
+    "focal_start": 55740,
+    "focal_end": 56720,
+    "conversation": "[404511:t00216; chars 55589:55719] Klaisner:\nAnd I went to see Sid Drell once a week to report on the project again. And that was one of my most wonderful experiences. [laugh]\n\n[404511:t00217; chars 55721:55738] Zierler:\nOh, good. [laugh]\n\n[404511:t00218; chars 55740:56720] Klaisner:\n[laugh] Yeah, he was a great guy. I’d interact with him directly. But I would go to his office, it was an hour meeting, and in five minutes I would finish my report on what we’d done the last week. [laugh] And the rest of the time was on arms control. And I learned more about arms control in those sessions. It was very delightful. We figured out—I mean, there was some field emission going on in the gun, and when the field emission hits the wall, it scrubs the wall, and scrubs the molecules off the wall. And so, it ended up we dropped the voltage. And there was an accelerator physicist, Roger Miller, there that was calculating the trajectories of electrons off the cathode. And I kept pushing to go to lower and lower voltages. We came to a compromise, and that’s how we got there.\n\nBut, by the way, I think that one of SLAC’s biggest strengths is in accelerator physics. I mean, they are known the world over for understanding and calculating parameters of particle beams.\n\n[404511:t00219; chars 56722:56861] Zierler:\nRight. Now on the B Factory, it’s—of course, it’s well-known that it exceeded expectations. I mean, that’s a massive understatement, right?\n\n[404511:t00220; chars 56863:56867] Klaisner:\nYes.",
+    "parser_warnings": "",
+    "annotator_id": null,
+    "status": "unreviewed",
+    "contribution_present": null,
+    "notes": "",
+    "elapsed_seconds": null,
+    "context_text": "And I went to see Sid Drell once a week to report on the project again. And that was one of my most wonderful experiences. [laugh]\n\nOh, good. [laugh]\n\n[laugh] Yeah, he was a great guy. I’d interact with him directly. But I would go to his office, it was an hour meeting, and in five minutes I would finish my report on what we’d done the last week. [laugh] And the rest of the time was on arms control. And I learned more about arms control in those sessions. It was very delightful. We figured out—I mean, there was some field emission going on in the gun, and when the field emission hits the wall, it scrubs the wall, and scrubs the molecules off the wall. And so, it ended up we dropped the voltage. And there was an accelerator physicist, Roger Miller, there that was calculating the trajectories of electrons off the cathode. And I kept pushing to go to lower and lower voltages. We came to a compromise, and that’s how we got there.\n\nBut, by the way, I think that one of SLAC’s biggest strengths is in accelerator physics. I mean, they are known the world over for understanding and calculating parameters of particle beams.\n\nRight. Now on the B Factory, it’s—of course, it’s well-known that it exceeded expectations. I mean, that’s a massive understatement, right?\n\nYes.",
+    "turns": [
+      {
+        "turn_index": 216,
+        "speaker_label": "Klaisner",
+        "start": 55589,
+        "end": 55719,
+        "text": "And I went to see Sid Drell once a week to report on the project again. And that was one of my most wonderful experiences. [laugh]",
+        "turn_id": "404511:t00216",
+        "speaker_identity": {
+          "role": "interviewee",
+          "name": "Klaisner, Lowell"
+        }
+      },
+      {
+        "turn_index": 217,
+        "speaker_label": "Zierler",
+        "start": 55721,
+        "end": 55738,
+        "text": "Oh, good. [laugh]",
+        "turn_id": "404511:t00217",
+        "speaker_identity": {
+          "role": "interviewer",
+          "name": "David Zierler"
+        }
+      },
+      {
+        "turn_index": 218,
+        "speaker_label": "Klaisner",
+        "start": 55740,
+        "end": 56720,
+        "text": "[laugh] Yeah, he was a great guy. I’d interact with him directly. But I would go to his office, it was an hour meeting, and in five minutes I would finish my report on what we’d done the last week. [laugh] And the rest of the time was on arms control. And I learned more about arms control in those sessions. It was very delightful. We figured out—I mean, there was some field emission going on in the gun, and when the field emission hits the wall, it scrubs the wall, and scrubs the molecules off the wall. And so, it ended up we dropped the voltage. And there was an accelerator physicist, Roger Miller, there that was calculating the trajectories of electrons off the cathode. And I kept pushing to go to lower and lower voltages. We came to a compromise, and that’s how we got there.\n\nBut, by the way, I think that one of SLAC’s biggest strengths is in accelerator physics. I mean, they are known the world over for understanding and calculating parameters of particle beams.",
+        "turn_id": "404511:t00218",
+        "speaker_identity": {
+          "role": "interviewee",
+          "name": "Klaisner, Lowell"
+        }
+      },
+      {
+        "turn_index": 219,
+        "speaker_label": "Zierler",
+        "start": 56722,
+        "end": 56861,
+        "text": "Right. Now on the B Factory, it’s—of course, it’s well-known that it exceeded expectations. I mean, that’s a massive understatement, right?",
+        "turn_id": "404511:t00219",
+        "speaker_identity": {
+          "role": "interviewer",
+          "name": "David Zierler"
+        }
+      },
+      {
+        "turn_index": 220,
+        "speaker_label": "Klaisner",
+        "start": 56863,
+        "end": 56867,
+        "text": "Yes.",
+        "turn_id": "404511:t00220",
+        "speaker_identity": {
+          "role": "interviewee",
+          "name": "Klaisner, Lowell"
+        }
+      }
+    ],
+    "focal_turn_index": 218
+  }
+]
