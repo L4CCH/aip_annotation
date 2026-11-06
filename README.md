@@ -31,7 +31,7 @@ JSONL files larger than 50 MB are excluded from Git and will be located in the [
 ### Begin annotating
 
 1. Read this guide and complete the team's practice batch of development passages.
-2. Work in your own copy of the six CSV files. Keep the generated originals unchanged.
+2. Find your assigned passages in [ANNOTATION_ASSIGNMENTS.csv](ANNOTATION_ASSIGNMENTS.csv), which lists two annotators for every development and test passage. Work in your own copy of the six CSV files. Keep the generated originals unchanged.
 3. Read a passage and its surrounding conversation.
 4. Record your passage decision, each contribution claim, and the exact supporting text in the three linked spreadsheets.
 5. Flag difficult cases and record why you are unsure.
@@ -138,7 +138,7 @@ Start by reading `focal_text`, then use `conversation` to understand who is spea
 | `focal_text` | The specific text you are responsible for labeling in this record. |
 | `focal_start`, `focal_end` | Start and end character positions of the focal text in the full canonical transcript. |
 | `context_start`, `context_end` | Start and end character positions of the surrounding context in the full canonical transcript. |
-| `independent_reviews_required` | Number of independent annotators required for this passage. A value of `2` means two people should review it separately. |
+| `independent_reviews_required` | Legacy preparation field. Disregard its existing `1`/`2` values when determining reviewer assignments: every passage requires two independent reviewers, as listed in `ANNOTATION_ASSIGNMENTS.csv`. Leave the field unchanged for import compatibility. |
 | `conversation` | Readable context with speaker labels, turn IDs, and character positions added for display. Do not measure quotation positions in this display. |
 | `parser_warnings` | Potential problems detected while processing the transcript. Blank means none were flagged, not that the parsing is guaranteed correct. |
 | `annotator_id` | Your team-assigned annotator ID; initially `null`. |
@@ -349,9 +349,9 @@ An evidence span could quote `Maria built the detector.` A contributor-mention s
 
 ## Independent review and disagreements
 
-If `independent_reviews_required` is `2`, two annotators must review the passage independently in separate copies. Do not look at each other's labels before submitting your own.
+Every development and test passage must be reviewed independently by at least two people. [ANNOTATION_ASSIGNMENTS.csv](ANNOTATION_ASSIGNMENTS.csv) lists the two assigned annotators for each passage in `annotator_1` and `annotator_2`. Follow those assignments regardless of the legacy `independent_reviews_required` value in the passage files. Review passages in separate copies, and do not look at each other's labels before submitting your own.
 
-Keep both original judgments. The team should measure agreement before resolving disagreements. Save the adjudicated decision separately rather than overwriting the independent judgments. Rare or difficult cases may receive extra review; record that separately from the randomly assigned double reviews.
+Keep both original judgments. The team should measure agreement before resolving disagreements. Save the adjudicated decision separately rather than overwriting the independent judgments. Rare or difficult cases may receive extra review; record that separately from the two assigned independent reviews.
 
 ## Checking and submitting your spreadsheets
 
