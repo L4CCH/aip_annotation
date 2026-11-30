@@ -60,8 +60,12 @@ def import_csv(source, csv_dir, output):
             raise ValueError(f'{split}: passage IDs changed, missing, or duplicated')
         for row in passages:
             base = original[row['passage_id']]
+            review_key = 'independent_reviews_required'
             for key in TABLES['passages']:
-                if key not in EDITABLE and row[key] != base[key]:
+                if key == review_key and row[key] in (1, 2) and base[key] in (1, 2):
+                    # Older annotator copies and prepared packets used the legacy count of one.
+                    row[key] = 2
+                elif key not in EDITABLE and row[key] != base[key]:
                     raise ValueError(f'Protected passage field changed: {key}')
             if row['status'] == 'complete' and (row['contribution_present'] is None or not row['annotator_id']):
                 raise ValueError('Completed passages need a decision and annotator ID')

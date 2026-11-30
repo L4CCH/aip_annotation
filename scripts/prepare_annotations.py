@@ -171,9 +171,8 @@ def main():
     parser.add_argument('--test-fraction', type=float, default=.25)
     parser.add_argument('--max-chars', type=int, default=1800)
     parser.add_argument('--context-turns', type=int, default=2)
-    parser.add_argument('--double-fraction', type=float, default=.2)
     args = parser.parse_args()
-    if not 0 < args.test_fraction < 1 or not 0 <= args.double_fraction <= 1:
+    if not 0 < args.test_fraction < 1:
         parser.error('Invalid fraction')
     if min(args.random_per_split, args.candidate_per_split, args.context_turns) < 0 or args.max_chars < 100:
         parser.error('Sample sizes/context must be nonnegative; max-chars >= 100')
@@ -250,7 +249,6 @@ def main():
                 merged[pid]['sampling_strata'].append(stratum)
         selected = list(merged.values())
         rng.shuffle(selected)
-        double_ids = {r['passage_id'] for r in rng.sample(selected, round(len(selected)*args.double_fraction))}
         with (args.output/f'{split}_passages.jsonl').open('w', encoding='utf-8') as out:
             for row in selected:
                 selection.append({'passage_id': row['passage_id'], 'strata': row['sampling_strata'], 'split': split})
@@ -258,7 +256,7 @@ def main():
                 row.pop('sampling_strata')
                 row['annotation'] = {'annotator_id': None, 'status': 'unreviewed',
                     'contribution_present': None, 'notes': '', 'elapsed_seconds': None}
-                row['independent_reviews_required'] = 2 if row['passage_id'] in double_ids else 1
+                row['independent_reviews_required'] = 2
                 dump_line(out, passage_record(row))
         # No human claims or spans exist at preprocessing time.
         (args.output/f'{split}_claims.jsonl').write_text('', encoding='utf-8')

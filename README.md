@@ -16,9 +16,20 @@ The categories in this guide are starting suggestions. During a small practice r
 
 ## Start here if you are an annotator
 
-### Download the large data files
+### Get the prepared data for your task
 
-JSONL files larger than 50 MB are excluded from Git and will be located in the [Google Drive data folder](https://drive.google.com/drive/folders/1WnfJqldPjp07kOwekQSh9HBSeB--fcDQ?usp=drive_link). Download `passages.jsonl` and `interviews.jsonl` from that folder and place them in your local `annotation_data/` directory, keeping their filenames unchanged.
+Ask the project lead for access to the files you need from the [Google Drive data folder](https://drive.google.com/drive/folders/1WnfJqldPjp07kOwekQSh9HBSeB--fcDQ?usp=drive_link). Keep the filenames unchanged and place prepared files under `annotation_data/`. Use files from the same preparation run as your assigned CSVs.
+
+| File | Required for |
+|---|---|
+| `interviews.jsonl` | Quotation localization and CSV import validation. |
+| `development_passages.jsonl`, `test_passages.jsonl` | Quotation localization, CSV import/export, and the benchmark statistics script. The importer expects both splits. |
+| `development_claims.jsonl`, `test_claims.jsonl`, `development_spans.jsonl`, `test_spans.jsonl` | CSV export. Obtain the appropriate template or authorized annotations from the project lead. |
+| `passages.jsonl` | Inspecting the full passage inventory. This file contains lexical candidate flags, so access is for the project lead or authorized researchers outside blind annotation. |
+| `manifest.json` | Reproducing aggregate sampling and benchmark statistics. Obtain it from the project lead. Keep the full manifest private during blind annotation. |
+| Original AIP JSON export | Regenerating benchmark data. Ask the project lead for authorized access and place the export at `data/raw_data/all_json_2024Sep24.json` or pass its path with `--input`. |
+
+Access to AIP archival material is governed by the archive's terms and permissions. Software licensing does not grant redistribution rights for that material.
 
 ### Create your own annotation master sheet
 
@@ -138,7 +149,7 @@ Start by reading `focal_text`, then use `conversation` to understand who is spea
 | `focal_text` | The specific text you are responsible for labeling in this record. |
 | `focal_start`, `focal_end` | Start and end character positions of the focal text in the full canonical transcript. |
 | `context_start`, `context_end` | Start and end character positions of the surrounding context in the full canonical transcript. |
-| `independent_reviews_required` | Legacy preparation field. Disregard its existing `1`/`2` values when determining reviewer assignments: every passage requires two independent reviewers, as listed in `ANNOTATION_ASSIGNMENTS.csv`. Leave the field unchanged for import compatibility. |
+| `independent_reviews_required` | Number of independent reviews required for the passage. The current packet uses `2` for every passage. |
 | `conversation` | Readable context with speaker labels, turn IDs, and character positions added for display. Do not measure quotation positions in this display. |
 | `parser_warnings` | Potential problems detected while processing the transcript. Blank means none were flagged, not that the parsing is guaranteed correct. |
 | `annotator_id` | Your team-assigned annotator ID; initially `null`. |
@@ -198,7 +209,7 @@ Only edit these columns in the passages spreadsheet:
 | `notes` | Questions, problems, or reasons the passage needs review. |
 | `elapsed_seconds` | Time spent reviewing the passage, in seconds. Use a nonnegative number. |
 
-Leave source text, IDs, offsets, speaker information, and `independent_reviews_required` unchanged.
+Leave source text, IDs, offsets, speaker information, and `independent_reviews_required` unchanged. The importer normalizes review counts from older packets to two while preserving submitted annotation fields.
 
 A completed positive needs at least one fully specified claim with evidence. A completed negative has `false` and no populated claim rows. An unreviewed passage is not a negative example.
 
@@ -349,7 +360,7 @@ An evidence span could quote `Maria built the detector.` A contributor-mention s
 
 ## Independent review and disagreements
 
-Every development and test passage must be reviewed independently by at least two people. [ANNOTATION_ASSIGNMENTS.csv](ANNOTATION_ASSIGNMENTS.csv) lists the two assigned annotators for each passage in `annotator_1` and `annotator_2`. Follow those assignments regardless of the legacy `independent_reviews_required` value in the passage files. Review passages in separate copies, and do not look at each other's labels before submitting your own.
+Every development and test passage must be reviewed independently by at least two people. [ANNOTATION_ASSIGNMENTS.csv](ANNOTATION_ASSIGNMENTS.csv) lists the two assigned annotators for each passage in `annotator_1` and `annotator_2`. Review passages in separate copies, and do not look at each other's labels before submitting your own.
 
 Keep both original judgments. The team should measure agreement before resolving disagreements. Save the adjudicated decision separately rather than overwriting the independent judgments. Rare or difficult cases may receive extra review; record that separately from the two assigned independent reviews.
 
@@ -415,11 +426,23 @@ python3 -m unittest discover -s tests
 
 The default input is `data/raw_data/all_json_2024Sep24.json`. Use `--input` for another input file. Use a new output folder for each preparation run; existing annotation directories are not overwritten. When using a different preparation folder, point the exporter at it with `--source` and choose a fresh CSV folder with `--output`.
 
-Preparation options include `--output`, `--seed`, `--random-per-split`, `--candidate-per-split`, `--test-fraction`, `--max-chars`, `--context-turns`, and `--double-fraction`.
+Preparation options include `--output`, `--seed`, `--random-per-split`, `--candidate-per-split`, `--test-fraction`, `--max-chars`, and `--context-turns`.
 
 By default, each split receives up to 75 randomly selected passages and 75 passages selected using work-related words. Overlap is removed, so the total is at most 300 passages across development and test. This is a starting workload, not proof that the sample is large enough. Time the practice round before setting the final workload.
 
 The raw export stays unchanged. It has an incomplete ending; the reader processes only complete records before the error. The manifest records the failure and how much was processed. Obtain a complete source export before claiming that this covers the full collection.
+
+### Reproduce the corpus and sampling statistics
+
+Run from the repository root with the original preparation manifest and matching interview and selected passage files:
+
+```bash
+python3 scripts/summarize_benchmark.py --source annotation_data --assignments ANNOTATION_ASSIGNMENTS.csv --output results
+```
+
+The script reads transcript records one at a time and uses manifest counts for the full passage population. The [Markdown tables](results/corpus_statistics.md) and [JSON statistics](results/corpus_statistics.json) describe the Autumn 2026 preparation snapshot. The [public preparation summary](results/preparation_summary.json) records its source checksum, parameters, aggregate totals, and input error. Its review-fraction parameter records historical preparation settings. The current workflow requires two reviews for every selected passage.
+
+See the [worked annotation example](examples/worked_annotation/README.md) to localize and import a cross-turn claim from interview 92016 using the prepared AIP data.
 
 ### What each generated file contains
 

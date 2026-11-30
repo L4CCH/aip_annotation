@@ -1,0 +1,136 @@
+{
+  "input_sha256": "716b74b3728203b8ce4f3c1d4a2daf2c0d00e36fbc657d1f3098e20ed69705ef",
+  "corpus": {
+    "overall": {
+      "interviews": 1577,
+      "interviewee_groups": 1228,
+      "turns": 415533,
+      "interviews_with_warnings": 167,
+      "unknown_speaker_turns": 278,
+      "unresolved_speaker_turns": 15218,
+      "subdivided_turns": 12877,
+      "focal_passages": 433748,
+      "turns_per_interview": {
+        "mean": 263.4958782498415,
+        "median": 210
+      },
+      "canonical_transcript_characters": {
+        "mean": 83750.31071655042,
+        "median": 72895
+      },
+      "parser_warning_counts": {
+        "no_speaker_labels": 81,
+        "non_speaker_heading": 49,
+        "unknown_speaker_text": 167
+      }
+    },
+    "development": {
+      "interviews": 1183,
+      "interviewee_groups": 904,
+      "turns": 315767,
+      "interviews_with_warnings": 117,
+      "unknown_speaker_turns": 226,
+      "unresolved_speaker_turns": 10443,
+      "subdivided_turns": 9824,
+      "focal_passages": 329743,
+      "turns_per_interview": {
+        "mean": 266.92054099746406,
+        "median": 213
+      },
+      "canonical_transcript_characters": {
+        "mean": 85223.26711749789,
+        "median": 73033
+      },
+      "parser_warning_counts": {
+        "no_speaker_labels": 52,
+        "non_speaker_heading": 38,
+        "unknown_speaker_text": 117
+      }
+    },
+    "test": {
+      "interviews": 394,
+      "interviewee_groups": 324,
+      "turns": 99766,
+      "interviews_with_warnings": 50,
+      "unknown_speaker_turns": 52,
+      "unresolved_speaker_turns": 4775,
+      "subdivided_turns": 3053,
+      "focal_passages": 104005,
+      "turns_per_interview": {
+        "mean": 253.21319796954316,
+        "median": 199.0
+      },
+      "canonical_transcript_characters": {
+        "mean": 79327.70304568528,
+        "median": 72356.0
+      },
+      "parser_warning_counts": {
+        "no_speaker_labels": 29,
+        "non_speaker_heading": 11,
+        "unknown_speaker_text": 50
+      }
+    }
+  },
+  "sampling": {
+    "development": {
+      "overlap": 0,
+      "strata": {
+        "random": {
+          "selected": 75,
+          "median_focal_characters": 116,
+          "median_context_characters": 1127,
+          "population": 329743,
+          "exclusive_selected": 75
+        },
+        "candidate": {
+          "selected": 75,
+          "median_focal_characters": 858,
+          "median_context_characters": 2406,
+          "population": 24156,
+          "exclusive_selected": 75
+        },
+        "all_selected": {
+          "selected": 150,
+          "median_focal_characters": 346.0,
+          "median_context_characters": 1579.0
+        }
+      }
+    },
+    "test": {
+      "overlap": 0,
+      "strata": {
+        "random": {
+          "selected": 75,
+          "median_focal_characters": 98,
+          "median_context_characters": 867,
+          "population": 104005,
+          "exclusive_selected": 75
+        },
+        "candidate": {
+          "selected": 75,
+          "median_focal_characters": 1129,
+          "median_context_characters": 2629,
+          "population": 7226,
+          "exclusive_selected": 75
+        },
+        "all_selected": {
+          "selected": 150,
+          "median_focal_characters": 381.0,
+          "median_context_characters": 1742.5
+        }
+      }
+    }
+  },
+  "assignment_workload": {
+    "assigned_passages": 300,
+    "assigned_passages_by_split": {
+      "development": 150,
+      "test": 150
+    },
+    "assigned_reviews": 600,
+    "reviewers": 3,
+    "reviews_per_reviewer": {
+      "200": 3
+    }
+  }
+}

@@ -84,6 +84,19 @@ class AnnotationTableTests(unittest.TestCase):
         self.assertEqual(len(read_jsonl(out/'development_spans.jsonl')),2)
         export(out,self.root/'reexport')
 
+    def test_legacy_review_count_with_updated_packet(self):
+        self.positive()
+        path = self.source/'development_passages.jsonl'
+        rows = read_jsonl(path)
+        rows[0]['independent_reviews_required'] = 2
+        write_jsonl(path, rows)
+        out = self.root/'out'
+        import_csv(self.source, self.csv, out)
+        row = read_jsonl(out/'development_passages.jsonl')[0]
+        self.assertEqual(row['independent_reviews_required'], 2)
+        self.assertTrue(row['contribution_present'])
+        self.assertEqual(len(read_jsonl(out/'development_claims.jsonl')), 1)
+
     def test_invalid_span_rejected_without_output(self):
         self.positive()
         self.edit('spans', {'end': '24'})
