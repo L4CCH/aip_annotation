@@ -23,6 +23,17 @@ def distribution(values):
     }
 
 
+def passage_lengths(row):
+    return len(row['focal_text']), len(row['context_text'])
+
+
+def median_passage_lengths(pairs):
+    return {
+        'median_focal_characters': median(focal for focal, _ in pairs) if pairs else None,
+        'median_context_characters': median(context for _, context in pairs) if pairs else None,
+    }
+
+
 def assignment_workload(path, selected):
     reviewers = Counter()
     counts = Counter()
@@ -103,8 +114,9 @@ def summarize(source, assignments, manifest):
                    for row in manifest['selection']}
     sampling = {}
     seen = set()
+    pooled = {stratum: [] for stratum in ('random', 'candidate', 'all_selected')}
     for split in SPLITS:
-        lengths_by_stratum = {name: [] for name in ('random', 'candidate', 'all_selected')}
+        lengths_by_stratum = {stratum: [] for stratum in pooled}
         overlap = 0
         for row in jsonl(source / f'{split}_passages.jsonl'):
             key = split, row['passage_id']
@@ -115,16 +127,16 @@ def summarize(source, assignments, manifest):
             if not strata or not strata <= {'random', 'candidate'}:
                 raise ValueError(f'Invalid sampling membership: {key}')
             overlap += len(strata) == 2
-            lengths_pair = len(row['focal_text']), len(row['context_text'])
+            lengths_pair = passage_lengths(row)
             for stratum in strata | {'all_selected'}:
                 lengths_by_stratum[stratum].append(lengths_pair)
+                pooled[stratum].append(lengths_pair)
 
         sampling[split] = {'overlap': overlap, 'strata': {}}
         for stratum, pairs in lengths_by_stratum.items():
             stats = {
                 'selected': len(pairs),
-                'median_focal_characters': median(pair[0] for pair in pairs) if pairs else None,
-                'median_context_characters': median(pair[1] for pair in pairs) if pairs else None,
+                **median_passage_lengths(pairs),
             }
             if stratum != 'all_selected':
                 recorded = manifest['sampling'].get(f'{split}:{stratum}',
@@ -139,11 +151,25 @@ def summarize(source, assignments, manifest):
 
     if seen != memberships.keys() or len(seen) != len(manifest['selection']):
         raise ValueError('Selection is incomplete or the manifest contains duplicate passages')
+    workload = assignment_workload(assignments, seen)
+    population_lengths = []
+    population_counts = Counter()
+    for row in jsonl(source / 'passages.jsonl'):
+        population_lengths.append(passage_lengths(row))
+        population_counts[row['split']] += 1
+    expected_counts = Counter({split: corpus[split]['focal_passages'] for split in SPLITS})
+    if population_counts != expected_counts:
+        raise ValueError('Full passage inventory counts disagree with the manifest')
+
     return {
         'input_sha256': manifest['input_sha256'],
         'corpus': corpus,
+        'pooled_passage_lengths': {
+            group: {'passages': len(pairs), **median_passage_lengths(pairs)}
+            for group, pairs in {'full_population': population_lengths, **pooled}.items()
+        },
         'sampling': sampling,
-        'assignment_workload': assignment_workload(assignments, seen),
+        'assignment_workload': workload,
     }
 
 
@@ -177,6 +203,19 @@ def markdown(stats):
         else:
             rows.append([label, *(scope[key] for scope in corpus.values())])
     lines.extend(table(['Statistic', 'Overall', 'Development', 'Test'], rows))
+
+    lines.extend(['## Table 7. Pooled passage lengths', ''])
+    labels = {
+        'full_population': 'Full population',
+        'random': 'Random sample',
+        'candidate': 'Lexical sample',
+        'all_selected': 'Combined sample',
+    }
+    lines.extend(table(['Passage group', 'Passages', 'Median focal characters',
+                        'Median context characters'],
+                       [(labels[group], values['passages'], values['median_focal_characters'],
+                         values['median_context_characters'])
+                        for group, values in stats['pooled_passage_lengths'].items()]))
 
     lines.extend(['## Passage sampling', ''])
     rows = []

@@ -71,6 +71,28 @@
       }
     }
   },
+  "pooled_passage_lengths": {
+    "full_population": {
+      "passages": 433748,
+      "median_focal_characters": 104.0,
+      "median_context_characters": 1091.0
+    },
+    "random": {
+      "passages": 150,
+      "median_focal_characters": 105.5,
+      "median_context_characters": 980.0
+    },
+    "candidate": {
+      "passages": 150,
+      "median_focal_characters": 983.5,
+      "median_context_characters": 2535.5
+    },
+    "all_selected": {
+      "passages": 300,
+      "median_focal_characters": 349.0,
+      "median_context_characters": 1625.0
+    }
+  },
   "sampling": {
     "development": {
       "overlap": 0,

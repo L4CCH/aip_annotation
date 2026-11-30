@@ -24,6 +24,15 @@ Lengths use Python Unicode characters. Context length includes the focal text. A
 | Parser warning counts (non speaker heading) | 49 | 38 | 11 |
 | Parser warning counts (unknown speaker text) | 167 | 117 | 50 |
 
+## Table 7. Pooled passage lengths
+
+| Passage group | Passages | Median focal characters | Median context characters |
+| --- | --- | --- | --- |
+| Full population | 433,748 | 104 | 1,091 |
+| Random sample | 150 | 105.5 | 980 |
+| Lexical sample | 150 | 983.5 | 2,535.5 |
+| Combined sample | 300 | 349 | 1,625 |
+
 ## Passage sampling
 
 | Split | Stratum | Population | Selected | Exclusive selections | Median focal characters | Median context characters |

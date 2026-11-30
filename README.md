@@ -25,7 +25,7 @@ Ask the project lead for access to the files you need from the [Google Drive dat
 | `interviews.jsonl` | Quotation localization and CSV import validation. |
 | `development_passages.jsonl`, `test_passages.jsonl` | Quotation localization, CSV import/export, and the benchmark statistics script. The importer expects both splits. |
 | `development_claims.jsonl`, `test_claims.jsonl`, `development_spans.jsonl`, `test_spans.jsonl` | CSV export. Obtain the appropriate template or authorized annotations from the project lead. |
-| `passages.jsonl` | Inspecting the full passage inventory. This file contains lexical candidate flags, so access is for the project lead or authorized researchers outside blind annotation. |
+| `passages.jsonl` | Computing full-population passage length medians and inspecting the full passage inventory. This file contains lexical candidate flags, so access is for the project lead or authorized researchers outside blind annotation. |
 | `manifest.json` | Reproducing aggregate sampling and benchmark statistics. Obtain it from the project lead. Keep the full manifest private during blind annotation. |
 | Original AIP JSON export | Regenerating benchmark data. Ask the project lead for authorized access and place the export at `data/raw_data/all_json_2024Sep24.json` or pass its path with `--input`. |
 
@@ -434,13 +434,13 @@ The raw export stays unchanged. It has an incomplete ending; the reader processe
 
 ### Reproduce the corpus and sampling statistics
 
-Run from the repository root with the original preparation manifest and matching interview and selected passage files:
+Run from the repository root with the original preparation manifest and matching interview, selected passage, and full passage inventory files:
 
 ```bash
 python3 scripts/summarize_benchmark.py --source annotation_data --assignments ANNOTATION_ASSIGNMENTS.csv --output results
 ```
 
-The script reads transcript records one at a time and uses manifest counts for the full passage population. The [Markdown tables](results/corpus_statistics.md) and [JSON statistics](results/corpus_statistics.json) describe the Autumn 2026 preparation snapshot. The [public preparation summary](results/preparation_summary.json) records its source checksum, parameters, aggregate totals, and input error. Its review-fraction parameter records historical preparation settings. The current workflow requires two reviews for every selected passage.
+The script streams the transcripts and full passage inventory and checks the inventory counts against the manifest. Table 7 pools the individual passage lengths across both splits before taking medians. The [Markdown tables](results/corpus_statistics.md) and [JSON statistics](results/corpus_statistics.json) describe the Autumn 2026 preparation snapshot. The [public preparation summary](results/preparation_summary.json) records its source checksum, parameters, aggregate totals, and input error. Its review-fraction parameter records historical preparation settings. The current workflow requires two reviews for every selected passage.
 
 See the [worked annotation example](examples/worked_annotation/README.md) to localize and import a cross-turn claim from interview 92016 using the prepared AIP data.
 
